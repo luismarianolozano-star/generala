@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Generala P2P</title>
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/lobby.css" />
+  <link rel="stylesheet" href="./css/generala.css" />
+  <script src="./js/peerjs.min.js"></script>
+</head>
+<body>
+  <nav class="barra-portal">
+    <a id="btn-volver-portal" href="https://github.io" class="link-portal">
+      ⬅️ Volver a Sala de Juegos
+    </a>
+  </nav>
+
+  <main class="app">
+    <!-- PANTALLA 1: INICIO -->
+    <section id="pantalla-inicio" class="tarjeta">
+      <header class="encabezado">
+        <h1>🎲 Generala</h1>
+        <span class="badge">2 a 6 Jugadores • Wi-Fi P2P</span>
+      </header>
+
+      <div class="campo">
+        <label for="input-nombre">Tu nombre</label>
+        <input id="input-nombre" type="text" placeholder="Ej: Luis" maxlength="14" autocomplete="off" />
+      </div>
+
+      <!-- Selfie / Avatar -->
+      <div class="campo">
+        <label>Tu foto o personaje</label>
+        <div class="selector-avatar">
+          <div id="preview-avatar" class="avatar-circulo grande">🤠</div>
+          <div class="avatar-controles">
+            <label for="input-foto" class="btn-camara">📸 Sacar Selfie / Foto</label>
+            <input id="input-foto" type="file" accept="image/*" capture="user" class="oculto" />
+            <div id="lista-presets" class="presets-fila"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="menu-principal" class="grupo-botones">
+        <button id="btn-abrir-crear" class="btn primario">Crear Sala</button>
+        <button id="btn-abrir-unir" class="btn secundario">Unirse a Sala</button>
+      </div>
+
+      <div id="panel-crear" class="subpanel oculto">
+        <h3>Nueva Partida</h3>
+        <p style="font-size:0.85rem; color:#cbd5e1;">Pueden entrar de 2 a 6 jugadores con el código de sala.</p>
+        <div class="fila-acciones">
+          <button id="btn-volver-crear" class="btn fantasma">Volver</button>
+          <button id="btn-confirmar-crear" class="btn primario">Abrir Sala</button>
+        </div>
+      </div>
+
+      <div id="panel-unir" class="subpanel oculto">
+        <h3>Ingresar a una Sala</h3>
+        <div class="campo">
+          <label for="input-codigo">Código de 4 letras</label>
+          <input id="input-codigo" type="text" placeholder="Ej: A1B2" maxlength="4" style="text-transform: uppercase;" />
+        </div>
+        <div class="fila-acciones">
+          <button id="btn-volver-unir" class="btn fantasma">Volver</button>
+          <button id="btn-conectar" class="btn primario">Entrar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: LOBBY -->
+    <section id="pantalla-lobby" class="tarjeta oculto">
+      <div class="info-sala">
+        <div>
+          <span class="etiqueta">CÓDIGO DE SALA</span>
+          <strong id="lbl-codigo" class="codigo-grande">----</strong>
+        </div>
+        <div class="reglas-activas">
+          <span class="pill">11 Categorías</span>
+          <span class="pill">Servida +5</span>
+        </div>
+      </div>
+
+      <div class="columna-equipo">
+        <h4 id="titulo-jugadores-lobby">Jugadores en sala (mínimo 2)</h4>
+        <ul id="lista-jugadores-lobby" class="lista-jugadores"></ul>
+      </div>
+
+      <button id="btn-empezar" class="btn primario oculto" disabled>Esperando jugadores...</button>
+    </section>
+
+    <!-- PANTALLA 3: MESA GENERALA -->
+    <section id="pantalla-juego" class="tarjeta oculto">
+      <header class="cabecera-gen">
+        <span id="lbl-turno-gen" class="turno-pill">Esperando...</span>
+        <button id="btn-voz" class="btn-voz-mini">🔊 Voz</button>
+      </header>
+
+      <div id="aviso-gen" class="aviso-gen">¡A tirar los dados!</div>
+
+      <!-- Los 5 Dados -->
+      <div id="zona-dados" class="zona-dados"></div>
+      <p id="ayuda-dados" class="ayuda-dados">Tocá un dado después del primer tiro para guardarlo 🔒</p>
+
+      <button id="btn-tirar-dados" class="btn primario">🎲 Tirar Dados (3 tiros)</button>
+
+      <!-- Planilla Compartida de Puntos -->
+      <div class="contenedor-tabla">
+        <table id="tabla-generala" class="tabla-gen"></table>
+      </div>
+
+      <!-- Modal de Victoria -->
+      <div id="modal-victoria" class="modal-victoria oculto">
+        <div class="modal-contenido">
+          <span style="font-size:4rem;">🏆</span>
+          <h2 id="titulo-victoria">¡GANADOR!</h2>
+          <p id="detalle-victoria"></p>
+          <button id="btn-revancha" class="btn primario oculto">Jugar Revancha</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
