@@ -71,13 +71,14 @@ export function crearPartidaGenerala({ jugadoresLobby }) {
     if (!jug || jug.id !== playerId || estado.tirosRestantes === 3) return false;
     if (jug.planilla[categoriaId] !== null) return false; // Ya estaba anotado o tachado
 
-    // Regla oficial: no podés anotar Doble Generala si todavía no anotaste Generala
+    const esServida = estado.tirosRestantes === 2;
+    let puntos = calcularPuntajeCategoria(estado.dados, categoriaId, esServida);
+
+    // Si elige Doble Generala sin tener Generala previa, la tacha en 0 pts
     if (categoriaId === "doble" && (jug.planilla["generala"] === null || jug.planilla["generala"] === 0)) {
-      return false;
+      puntos = 0;
     }
 
-    const esServida = estado.tirosRestantes === 2;
-    const puntos = calcularPuntajeCategoria(estado.dados, categoriaId, esServida);
     jug.planilla[categoriaId] = puntos;
 
     // Recalcular total del jugador
@@ -127,7 +128,7 @@ export function crearPartidaGenerala({ jugadoresLobby }) {
       CATEGORIAS_GENERALA.forEach((c) => {
         if (jugTurno.planilla[c.id] === null) {
           if (c.id === "doble" && (jugTurno.planilla["generala"] === null || jugTurno.planilla["generala"] === 0)) {
-            sugerencias[c.id] = null;
+            sugerencias[c.id] = 0; // Disponible para tachar
           } else {
             sugerencias[c.id] = calcularPuntajeCategoria(estado.dados, c.id, esServida);
           }

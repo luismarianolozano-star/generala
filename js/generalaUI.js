@@ -53,31 +53,30 @@ export function crearGeneralaUI({ onAccion }) {
     $("lbl-turno-gen").textContent = esMiTurno ? "🟢 TU TURNO" : `Turno de ${jugTurno?.nombre || ""}`;
     $("aviso-gen").textContent = estado.ultimoAviso;
 
-    // 1. Dados
+        // 1. Dados (si tirosRestantes === 3, todavía no tiró el jugador actual -> mostrar dados sin tirar)
     const huboTiroNuevo = estado.tirosRestantes < tirosPrevios;
     tirosPrevios = estado.tirosRestantes;
 
     const zonaDados = $("zona-dados");
-    zonaDados.innerHTML = estado.dados
-      .map((val, idx) => dibujarDadoHTML(val, estado.dadosGuardados[idx], huboTiroNuevo && !estado.dadosGuardados[idx]))
-      .join("");
+    if (estado.tirosRestantes === 3) {
+      zonaDados.innerHTML = Array(5)
+        .fill('<div class="dado" style="display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#64748b;">?</div>')
+        .join("");
+    } else {
+      zonaDados.innerHTML = estado.dados
+        .map((val, idx) => dibujarDadoHTML(val, estado.dadosGuardados[idx], huboTiroNuevo && !estado.dadosGuardados[idx]))
+        .join("");
 
-    if (esMiTurno && estado.tirosRestantes < 3 && estado.tirosRestantes > 0) {
-      zonaDados.querySelectorAll(".dado").forEach((el, idx) => {
-        el.onclick = () => {
-          sonidos.seleccionar();
-          onAccion({ tipo: "GUARDAR_DADO", indice: idx });
-        };
-      });
+      if (esMiTurno && estado.tirosRestantes > 0) {
+        zonaDados.querySelectorAll(".dado").forEach((el, idx) => {
+          el.onclick = () => {
+            sonidos.seleccionar();
+            onAccion({ tipo: "GUARDAR_DADO", indice: idx });
+          };
+        });
+      }
     }
 
-    const btnTirar = $("btn-tirar-dados");
-    btnTirar.disabled = !esMiTurno || estado.tirosRestantes <= 0;
-    btnTirar.textContent = esMiTurno
-      ? estado.tirosRestantes > 0
-        ? `🎲 Tirar Dados (${estado.tirosRestantes} ${estado.tirosRestantes === 1 ? "tiro" : "tiros"})`
-        : "👇 Elegí dónde anotar en la planilla"
-      : `Esperando a ${jugTurno?.nombre}...`;
 
     // 2. Planilla de puntos
     const headers = `<tr><th>Categoría</th>${estado.jugadores.map((j) => `<th>${j.nombre}</th>`).join("")}</tr>`;
